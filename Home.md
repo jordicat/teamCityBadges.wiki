@@ -30,13 +30,25 @@ Create a app on the IIS with a sub-domain like builds.severname.com
 
 On the webconfig add this redirect rules:
 
- - When it gets build.servername.com/TeamCity_Branch/link the application returns
+ - For
+```
+build.servername.com/TeamCity_Branch/link
+```
+  the application returns
 ``` 
 build.servername.com/viewLog.html?buildId=12431&tab=buildResultsDiv&buildTypeId={TeamCity_Branch}
 ``` 
-will be redirected to TeamCity_Build_server
+will be redirected to TeamCity_Build_server with the same parameters.
 
- - When it gets build.servername.com/{TeamCity_Branch}/status.png the application returns 
+ - For
+```
+build.servername.com/{TeamCity_Branch}/status.png
+```
+  the application returns the image from [shields.io](http://shields.io) service with the information of the last build
+```
+http://img.shields.io/badge/Tests%20failed:%204,%20passed:%20146-FAILURE-red.svg
+```
+So the web config file should something like that:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
