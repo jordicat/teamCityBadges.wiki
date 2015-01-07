@@ -75,3 +75,10 @@ So the web config file should something like that:
     </system.webServer>
 </configuration>
 ```
+
+Finally we only have to add that code to the Readme project page:
+```
+<a href="http://{server_app_path}/{teamCityBuildName_branch}/link" target="_blank">
+ ![Build Status](http://{server_app_path}/{teamCityBuildName_branch}/status.png)
+</a>
+```
