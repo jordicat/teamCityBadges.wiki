@@ -9,6 +9,11 @@ $ npm install
 ```
 
 Add the TC build server to config.json file.
+```
+{
+    "TEAMCITY"   : "{TeamCity_Build_Server}"
+}
+```
 
 Install the service with nssm: https://nssm.cc/commands
 
